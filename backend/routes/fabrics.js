@@ -1,5 +1,5 @@
 import express from "express";
-import Fabric from "../models/Fabric.js";
+import Fabric from "../models/Frabric.js";
 import { protectAdmin } from "../middleware/admin.js";
 
 const router = express.Router();

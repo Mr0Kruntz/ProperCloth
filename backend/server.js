@@ -6,6 +6,8 @@ import productRoutes from "./routes/products.js";
 import authRoutes from "./routes/auth.js";
 import fabricRoutes from "./routes/fabrics.js";
 import customizationRoutes from "./routes/customization.js";
+import cartRoutes from "./routes/carts.js";
+import orderRoutes from "./routes/orders.js";
 
 // Load environment variables from .env file
 dotenv.config();
@@ -32,6 +34,12 @@ app.use("/api/fabrics", fabricRoutes);
 // Any request to /api/customization/* goes to customizationRoutes
 app.use("/api/customization", customizationRoutes);
 
+// Any request to /api/cart/* goes to cartRoutes
+app.use("/api/cart", cartRoutes);
+
+// Any request to /api/orders/* goes to orderRoutes
+app.use("/api/orders", orderRoutes);
+
 // ===== DATABASE CONNECTION =====
 mongoose
   .connect(process.env.MONGO_URI)
@@ -51,7 +59,9 @@ app.get("/", (req, res) => {
       auth: "/api/auth",
       products: "/api/products",
       fabrics: "/api/fabrics",
-      customization: "/api/customization"
+      customization: "/api/customization",
+      cart: "/api/cart",
+      orders: "/api/orders"
     }
   });
 });
